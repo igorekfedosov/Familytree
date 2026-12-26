@@ -221,7 +221,7 @@ body.photo-lightbox-open{overflow:hidden}
     if(event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
     const target=event.target;
     const anchor=target && typeof target.closest==='function' ? target.closest('a[href]') : null;
-    if(!anchor || anchor.hasAttribute('download'))return;
+    if(!anchor || anchor.hasAttribute('download') || anchor.classList.contains('photo-link'))return;
     let url;
     try{url=new URL(anchor.getAttribute('href'),document.baseURI)}catch(error){return;}
     if(url.protocol!=='http:' && url.protocol!=='https:')return;
