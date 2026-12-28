@@ -63,7 +63,23 @@ body.share-view .back,body.share-view .share-button{display:none!important}
       const isMainList=target.origin===window.location.origin &&
         (/\/Familytree\/?$/i.test(target.pathname) || /\/index\.html$/i.test(target.pathname));
       if(isPersonPage || isMainList){
-        anchor.replaceWith.apply(anchor,Array.from(anchor.childNodes));
+        // Replace the link with a non-interactive span, but preserve its
+        // presentation classes and inline styles. The kinship diagram relies
+        // on classes such as kinship-card-name and kinship-card-photo for
+        // font sizing and image dimensions.
+        const replacement=document.createElement('span');
+        Array.from(anchor.attributes).forEach(function(attribute){
+          if(['href','target','rel','download','ping','referrerpolicy','hreflang'].includes(attribute.name)){
+            return;
+          }
+          if(attribute.name.toLowerCase().startsWith('on')) return;
+          if(attribute.name.toLowerCase()==='role' && attribute.value.toLowerCase()==='link') return;
+          replacement.setAttribute(attribute.name,attribute.value);
+        });
+        while(anchor.firstChild){
+          replacement.appendChild(anchor.firstChild);
+        }
+        anchor.replaceWith(replacement);
       }
     });
   }
